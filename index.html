@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>M.Y. Apps</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f8f8f6;
+    --surface: #ffffff;
+    --border: #e8e8e4;
+    --text-primary: #1a1a1a;
+    --text-secondary: #6b6b67;
+    --text-muted: #a8a8a4;
+    --accent: #2d5be3;
+    --accent-light: #eef1fc;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+  }
+
+  header {
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.2rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .logo-my {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--accent);
+  }
+
+  .logo-dot {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .logo-apps {
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-left: 0.3rem;
+  }
+
+  header p {
+    font-size: 15px;
+    color: var(--text-secondary);
+  }
+
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: box-shadow 0.2s;
+  }
+
+  .card:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+
+  .card-screenshot {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .card-screenshot svg {
+    opacity: 0.35;
+  }
+
+  .card-body {
+    padding: 1.25rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .card-desc {
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    flex: 1;
+  }
+
+  .dl-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 11px 0;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s;
+    margin-top: 4px;
+  }
+
+  .dl-btn:hover {
+    background: #dde4f9;
+  }
+
+  .dl-btn svg {
+    flex-shrink: 0;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+
+  @media (max-width: 480px) {
+    .grid { grid-template-columns: 1fr; }
+    header { padding: 2rem 1.5rem; }
+    .logo-my, .logo-apps { font-size: 1.6rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <span class="logo-my">M</span><span class="logo-dot">.</span><span class="logo-my">Y</span><span class="logo-dot">.</span>
+    <span class="logo-apps">Apps</span>
+  </div>
+  <p>직접 만든 안드로이드 앱을 다운로드할 수 있습니다</p>
+</header>
+
+<main>
+  <div class="grid">
+
+    <div class="card">
+      <div class="card-screenshots" style="display:flex; gap:4px; padding:10px 10px 0; background:var(--bg);">
+        <img src="screenshot_weather_1.png" alt="날씨앱 메인 화면" style="width:100%; border-radius:8px; object-fit:cover; object-position:top; aspect-ratio:9/16;">
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="icon" style="background:#e1f5ee;">🌤️</div>
+          <span class="card-title">날씨앱</span>
+        </div>
+        <p class="card-desc">기상청 API 기반의 정확한 국내 날씨 정보를 제공합니다. 미세먼지 수치와 <strong style="color:var(--text-primary); font-weight:500;">오늘의 추천 복장</strong>까지 한눈에 확인하세요.</p>
+        <a class="dl-btn" href="https://drive.google.com/drive/folders/1hDfBfznyCsWOBhtNqGqEeW4uGnuTHCHq?usp=drive_link" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          다운로드 (APK)
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-screenshots" style="display:flex; flex-direction:column; gap:4px; padding:10px 10px 0; background:var(--bg);">
+        <img src="screenshot_todo_1.png" alt="할일 앱 메인 화면" style="width:100%; border-radius:8px; display:block;">
+        <img src="screenshot_todo_2.png" alt="할일 앱 위젯 화면" style="width:100%; border-radius:8px; display:block;">
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="icon" style="background:#eeedfe;">✅</div>
+          <span class="card-title">To do List</span>
+        </div>
+        <p class="card-desc">할 일을 간편하게 관리하는 앱입니다. 우선순위별로 정리하고, 완료하지 못한 항목은 <strong style="color:var(--text-primary); font-weight:500;">다음 날로 자동 이월</strong>되어 놓치지 않게 도와줍니다.</p>
+        <a class="dl-btn" href="https://drive.google.com/drive/folders/1a1iRsr6INl70Sv4VLpD1-byE4FCzKqsh?usp=drive_link" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          다운로드 (APK)
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-screenshots" style="display:flex; flex-direction:column; gap:4px; padding:10px 10px 0; background:var(--bg);">
+        <img src="screenshot_en_1.png" alt="단어장 영어 메인 화면" style="width:100%; border-radius:8px; display:block;">
+        <img src="screenshot_en_2.png" alt="단어장 영어 테스트 화면" style="width:100%; border-radius:8px; display:block;">
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="icon" style="background:#e6f1fb;">🇬🇧</div>
+          <span class="card-title">단어장 — 영어</span>
+        </div>
+        <p class="card-desc">영어 단어를 효율적으로 암기할 수 있는 플래시카드 기반 단어장 앱입니다.</p>
+        <a class="dl-btn" href="https://drive.google.com/drive/folders/1DBz2Mj721cwftLouCKt8yaTirqQP8b6a?usp=drive_link" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          다운로드 (APK)
+        </a>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-screenshots" style="display:flex; flex-direction:column; gap:4px; padding:10px 10px 0; background:var(--bg);">
+        <img src="screenshot_jp_1.png" alt="단어장 일본어 메인 화면" style="width:100%; border-radius:8px; display:block;">
+        <img src="screenshot_jp_2.png" alt="단어장 일본어 테스트 화면" style="width:100%; border-radius:8px; display:block;">
+      </div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="icon" style="background:#faece7;">🇯🇵</div>
+          <span class="card-title">단어장 — 일본어</span>
+        </div>
+        <p class="card-desc">일본어 단어와 한자를 체계적으로 학습할 수 있는 단어장 앱입니다.</p>
+        <a class="dl-btn" href="https://drive.google.com/drive/folders/1dYPJE3VToDsXV7eAXnv0liMuoIDG1KHj?usp=drive_link" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          다운로드 (APK)
+        </a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  M.Y. Apps · 문의는 카카오톡으로 연락해주세요
+</footer>
+
+</body>
+</html>
